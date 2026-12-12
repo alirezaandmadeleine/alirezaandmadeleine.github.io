@@ -23,7 +23,7 @@
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-it.woff2) format("woff2")}
 @font-face{font-family:Jost;font-weight:400 500;font-display:swap;src:url(fonts/jost.woff2) format("woff2")}
 /* the website's own rules: two faces, five sizes; ivory paper, ink, charcoal bands; the photographs bring the colour */
-:root{color-scheme:light;--pearl:#DCD3C5 linear-gradient(100deg,#D3C9BB 0%,#DCD3C5 16%,#E7E0D5 34%,#DED6C9 50%,#DBD2C4 72%,#DDD4C6 100%);--ivory:#FFFCF6;--sand:#DED3C4;--stone:#797369;--clay:#C58D72;--ink:#333333;--muted:#5E5950;--dd:"Instrument Serif",Didot,"Times New Roman",serif;--ss:Jost,Futura,"Century Gothic",system-ui,sans-serif;--s:12px;--b:17px;--m:30px;--l:clamp(40px,5.4vw,74px);--xl:clamp(48px,8vw,118px);--pad:max(5vw,22px);--gap:clamp(84px,10vw,140px)}
+:root{color-scheme:light;--silver:#C9CBCF linear-gradient(112deg,#A9ABB0 0%,#C6C8CC 14%,#EDEEF0 30%,#F7F8F9 35%,#C3C5C9 50%,#B4B6BB 60%,#DCDDE0 76%,#F1F2F4 84%,#BCBEC3 100%);--pearl:#DCD3C5 linear-gradient(100deg,#D3C9BB 0%,#DCD3C5 16%,#E7E0D5 34%,#DED6C9 50%,#DBD2C4 72%,#DDD4C6 100%);--ivory:#FFFCF6;--sand:#DED3C4;--stone:#797369;--clay:#C58D72;--ink:#333333;--muted:#5E5950;--dd:"Instrument Serif",Didot,"Times New Roman",serif;--ss:Jost,Futura,"Century Gothic",system-ui,sans-serif;--s:12px;--b:17px;--m:30px;--l:clamp(40px,5.4vw,74px);--xl:clamp(48px,8vw,118px);--pad:max(5vw,22px);--gap:clamp(84px,10vw,140px)}
 @media(max-width:760px){:root{--gap:76px;--m:26px}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -145,7 +145,8 @@ h1 i,h2 i,.t-m i{font-family:var(--dd);font-style:italic;text-transform:none;let
 .count{max-width:760px;margin:0 auto;padding:calc(var(--gap) * .7) var(--pad) 0;text-align:center}
 .count .lab{margin:0 0 1.4em}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.cd>div{background:var(--pearl);padding:24px 8px 20px}
+.cd>div,.days li.wed{background:var(--silver);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(60,62,68,.18)}
+.cd>div{padding:24px 8px 20px}
 .cd .n{display:block;font:400 clamp(38px,7vw,64px)/1 var(--dd);font-variant-numeric:lining-nums tabular-nums;min-height:1em}
 .cd .u{display:block;margin-top:.7em;color:var(--muted)}
 @media(max-width:420px){.cd{gap:6px}.cd .u{letter-spacing:.1em;font-size:11px}}
@@ -174,7 +175,7 @@ h1 i,h2 i,.t-m i{font-family:var(--dd);font-style:italic;text-transform:none;let
 .days .d .n{display:block;font:400 var(--m)/1 var(--dd);font-variant-numeric:lining-nums;margin-top:.15em}
 .days .th{display:block;margin:0 0 .3em}
 .days .ds{display:block;font-size:16px;line-height:1.75;color:var(--muted)}
-.days li.wed{background:var(--pearl);color:var(--ink);border-bottom-color:transparent;padding-inline:clamp(14px,3vw,28px)}
+.days li.wed{color:var(--ink);border-bottom-color:transparent;padding-inline:clamp(14px,3vw,28px)}
 .days li.wed .w,.days li.wed .ds{color:var(--muted)}
 .week .note{text-align:center;color:var(--muted);font-size:16px;margin:1.8em auto 0;max-width:30em}
 @media(max-width:480px){.days li{grid-template-columns:3.6em minmax(0,1fr)}}
