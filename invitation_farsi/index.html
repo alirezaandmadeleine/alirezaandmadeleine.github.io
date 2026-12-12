@@ -215,7 +215,7 @@ html[lang=fa] bdi{white-space:nowrap}
 .days .d .n{display:block;font:400 var(--m)/1 var(--dd);font-variant-numeric:lining-nums;margin-top:.15em}
 .days .th{display:block;margin:0 0 .3em}
 .days .ds{display:block;font-size:16px;line-height:1.75;color:var(--muted)}
-.days li.wed{color:var(--ink);border-bottom-color:transparent;padding-inline:clamp(14px,3vw,28px)}
+.days li.wed{color:var(--ink);border-bottom-color:transparent;margin-inline:calc(-1 * clamp(14px,3vw,28px));padding-inline:calc(clamp(14px,3vw,28px) + 4px)}
 .days li.wed .w,.days li.wed .ds{color:var(--muted)}
 .week .note{text-align:center;color:var(--muted);font-size:16px;margin:1.8em auto 0;max-width:30em}
 @media(max-width:480px){.days li{grid-template-columns:3.6em minmax(0,1fr)}}
