@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Alireza and Madeleine, 27 May 2027</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -53,6 +54,11 @@ h1 i,h2 i,.t-m i{font-family:var(--dd);font-style:italic;text-transform:none;let
 .env-back{inset:0;z-index:1;background:linear-gradient(180deg,#b8babf 0%,#cfd0d4 42%,#c3c5c9 100%)}
 .env-card{left:5.5%;right:5.5%;top:5%;height:88%;z-index:2;background:var(--ivory);box-shadow:0 1px 2px rgba(0,0,0,.08);text-align:center;padding:7% 6% 0;color:var(--ink)}
 .env-card>span{display:block}
+.env-card>span[hidden]{display:none}
+/* with the guests' names from their own link, the card is an invitation for them; a long name gets smaller letters */
+.card-names.who{text-transform:none;letter-spacing:0}
+.card-names.who i{font-size:1em;vertical-align:0;margin:0}
+.card-names.long{font-size:clamp(16px,4.6cqi,27px);line-height:1.12}
 .card-label,.card-date{font:400 clamp(10px,2.2cqi,13px)/1.6 var(--ss);text-transform:uppercase;letter-spacing:.2em;color:var(--muted)}
 .card-names{font:400 clamp(20px,6.4cqi,36px)/1.05 var(--dd);text-transform:uppercase;letter-spacing:.02em;margin:.55em 0 .5em}
 .card-names i{font-style:italic;text-transform:none;font-size:.82em;letter-spacing:0;margin:0 .06em;vertical-align:.18em}
@@ -84,8 +90,10 @@ h1 i,h2 i,.t-m i{font-family:var(--dd);font-style:italic;text-transform:none;let
     <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the invitation">
       <div class="env-back"></div>
       <div class="env-card" aria-hidden="true">
-        <span class="card-label">Together with their families</span>
-        <span class="card-names">Alireza <i>and</i> Madeleine</span>
+        <span class="card-label" data-nowho>Together with their families</span>
+        <span class="card-label" data-who hidden>An invitation for</span>
+        <span class="card-names" data-nowho>Alireza <i>and</i> Madeleine</span>
+        <span class="card-names who" data-who hidden></span>
         <span class="card-date">27 May 2027 · Korba, Tunisia</span>
       </div>
       <div class="env-side l"></div><div class="env-side r"></div>
@@ -138,6 +146,8 @@ h1 i,h2 i,.t-m i{font-family:var(--dd);font-style:italic;text-transform:none;let
 .letter .sign .sl{display:block;margin:0 0 .2em}
 .letter .sign .nw{white-space:nowrap}
 .letter .sign .nw i{font-size:.82em;vertical-align:.18em}
+.letter .greet{margin:0 auto 1.3em;text-wrap:balance}
+.letter .greet .who{text-transform:none;letter-spacing:0}
 /* the photograph under the heading, as in the website's letter */
 .mini{margin:0 auto 2.6em;width:min(440px,78vw)}
 .mini img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
@@ -155,6 +165,7 @@ h1 i,h2 i,.t-m i{font-family:var(--dd);font-style:italic;text-transform:none;let
   <p class="lab muted">An adventure in Tunisia</p>
   <h2>Come for the <i>love</i>, stay for the <i>party</i></h2>
   <figure class="mini"><img src="img/dusk-1200.jpg" width="1200" height="800" alt="Domaine El Htouba at dusk with the sea beyond" loading="lazy" decoding="async"></figure>
+  <p class="t-m sign greet" data-who hidden><i class="sl">Dear</i> <span class="who"></span>,</p>
   <p>We are so excited to celebrate our wedding with you in Tunisia! We know many of you are travelling far to be with us, and it means so much to us.</p>
   <p>We are spending the week around the wedding in Hammamet with our closest family and friends. All wedding guests are warmly welcome to join us. Come for the whole week, for a few days or just for the wedding, whatever suits you best.</p>
   <p class="t-m sign"><i class="sl">With love,</i> <span class="nw">Alireza <i>and</i> Madeleine</span></p>
@@ -348,6 +359,20 @@ footer p:last-child{font-size:16px;max-width:30em;margin:0 auto}
   };
   intro.addEventListener('click', open);
   env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+
+  /* the guests' names from their own link, ?to=Anna and Tom: on the card in the envelope and at the top of the letter */
+  const who = (new URLSearchParams(location.search).get('to') || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+  if (who) {
+    document.querySelectorAll('.who').forEach(el => {
+      who.split(/\s(and|&)\s/i).forEach((part, i) => {
+        if (i % 2) { const and = document.createElement('i'); and.textContent = part; el.append(' ', and, '\u00a0'); }
+        else el.append(part);
+      });
+    });
+    document.querySelectorAll('[data-who]').forEach(el => { el.hidden = false; });
+    document.querySelectorAll('[data-nowho]').forEach(el => { el.hidden = true; });
+    if (who.length > 26) document.querySelector('.card-names.who').classList.add('long');
+  }
 
   /* Tunisia keeps UTC+1 all year: 27 May 2027, 15:00 there is 14:00 UTC */
   const target = Date.UTC(2027, 4, 27, 14, 0, 0);

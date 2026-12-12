@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>علیرضا و مادلن، ۶ خرداد ۱۴۰۶</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -58,6 +59,11 @@ html[lang=fa] .cd .n{font-family:var(--fa);font-weight:300}
 html[lang=fa] .cd .u{font-size:13px}
 html[lang=fa] .prog .tm{font-family:var(--fa)}
 html[lang=fa] .letter .sign .sl{margin:0}
+/* the guests' names: on the card in the envelope, and in the letter before عزیز on the same line */
+html[lang=fa] .card-names.long{font-size:clamp(13px,3.6cqi,18px);line-height:1.7}
+/* a Latin name on the Persian page keeps its "and" at full size */
+html[lang=fa] .who i{font-size:1em!important;vertical-align:0!important;margin:0}
+html[lang=fa] .letter .greet .sl{display:inline}
 /* a Latin name stays on one line inside the Persian text */
 html[lang=fa] bdi{white-space:nowrap}
 @media(max-width:760px){html[lang=fa] .days .d .n{font-size:24px;line-height:1.4}}
@@ -77,6 +83,11 @@ html[lang=fa] bdi{white-space:nowrap}
 .env-back{inset:0;z-index:1;background:linear-gradient(180deg,#b8babf 0%,#cfd0d4 42%,#c3c5c9 100%)}
 .env-card{left:5.5%;right:5.5%;top:5%;height:88%;z-index:2;background:var(--ivory);box-shadow:0 1px 2px rgba(0,0,0,.08);text-align:center;padding:7% 6% 0;color:var(--ink)}
 .env-card>span{display:block}
+.env-card>span[hidden]{display:none}
+/* with the guests' names from their own link, the card is an invitation for them; a long name gets smaller letters */
+.card-names.who{text-transform:none;letter-spacing:0}
+.card-names.who i{font-size:1em;vertical-align:0;margin:0}
+.card-names.long{font-size:clamp(16px,4.6cqi,27px);line-height:1.12}
 .card-label,.card-date{font:400 clamp(10px,2.2cqi,13px)/1.6 var(--ss);text-transform:uppercase;letter-spacing:.2em;color:var(--muted)}
 .card-names{font:400 clamp(20px,6.4cqi,36px)/1.05 var(--dd);text-transform:uppercase;letter-spacing:.02em;margin:.55em 0 .5em}
 .card-names i{font-style:italic;text-transform:none;font-size:.82em;letter-spacing:0;margin:0 .06em;vertical-align:.18em}
@@ -108,8 +119,10 @@ html[lang=fa] bdi{white-space:nowrap}
     <div class="envelope" id="env" role="button" tabindex="0" aria-label="باز کردن دعوت‌نامه">
       <div class="env-back"></div>
       <div class="env-card" aria-hidden="true">
-        <span class="card-label">همراه با خانواده‌هایشان</span>
-        <span class="card-names">علیرضا و مادلن</span>
+        <span class="card-label" data-nowho>همراه با خانواده‌هایشان</span>
+        <span class="card-label" data-who hidden>دعوت‌نامه برای</span>
+        <span class="card-names" data-nowho>علیرضا و مادلن</span>
+        <span class="card-names who" dir="auto" data-who hidden></span>
         <span class="card-date">۶ خرداد ۱۴۰۶، کوربا، تونس</span>
       </div>
       <div class="env-side l"></div><div class="env-side r"></div>
@@ -162,6 +175,8 @@ html[lang=fa] bdi{white-space:nowrap}
 .letter .sign .sl{display:block;margin:0 0 .2em}
 .letter .sign .nw{white-space:nowrap}
 .letter .sign .nw i{font-size:.82em;vertical-align:.18em}
+.letter .greet{margin:0 auto 1.3em;text-wrap:balance}
+.letter .greet .who{text-transform:none;letter-spacing:0}
 /* the photograph under the heading, as in the website's letter */
 .mini{margin:0 auto 2.6em;width:min(440px,78vw)}
 .mini img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
@@ -179,6 +194,7 @@ html[lang=fa] bdi{white-space:nowrap}
   <p class="lab muted">ماجرایی در تونس</p>
   <h2>برای عشق بیایید، برای جشن بمانید</h2>
   <figure class="mini"><img src="img/dusk-1200.jpg" width="1200" height="800" alt="دومِن الهتوبا هنگام غروب با دریا در دوردست" loading="lazy" decoding="async"></figure>
+  <p class="t-m sign greet" data-who hidden><span class="who" dir="auto"></span> <span class="sl">عزیز</span>،</p>
   <p>خیلی خوشحالیم که عروسی‌مان را با شما در تونس جشن می‌گیریم! می‌دانیم بسیاری از شما راه درازی را برای آمدن می‌پیمایید و این برای ما بسیار ارزشمند است.</p>
   <p>هفته پیرامون عروسی را با نزدیک‌ترین اعضای خانواده و دوستانمان در حمامات می‌گذرانیم. همه مهمانان عروسی صمیمانه دعوت‌اند که به ما بپیوندند. برای تمام هفته، برای چند روز یا فقط برای عروسی بیایید، هر طور که برایتان راحت‌تر است.</p>
   <p class="t-m sign"><span class="sl">با عشق،</span> <span class="nw">علیرضا و مادلن</span></p>
@@ -372,6 +388,20 @@ footer p:last-child{font-size:16px;max-width:30em;margin:0 auto}
   };
   intro.addEventListener('click', open);
   env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+
+  /* the guests' names from their own link, ?to=Anna and Tom: on the card in the envelope and at the top of the letter */
+  const who = (new URLSearchParams(location.search).get('to') || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+  if (who) {
+    document.querySelectorAll('.who').forEach(el => {
+      who.split(/\s(and|&)\s/i).forEach((part, i) => {
+        if (i % 2) { const and = document.createElement('i'); and.textContent = part; el.append(' ', and, '\u00a0'); }
+        else el.append(part);
+      });
+    });
+    document.querySelectorAll('[data-who]').forEach(el => { el.hidden = false; });
+    document.querySelectorAll('[data-nowho]').forEach(el => { el.hidden = true; });
+    if (who.length > 26) document.querySelector('.card-names.who').classList.add('long');
+  }
 
   /* Tunisia keeps UTC+1 all year: 27 May 2027, 15:00 there is 14:00 UTC */
   const target = Date.UTC(2027, 4, 27, 14, 0, 0);
