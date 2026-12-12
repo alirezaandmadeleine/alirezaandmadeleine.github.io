@@ -24,7 +24,7 @@
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-it.woff2) format("woff2")}
 @font-face{font-family:Jost;font-weight:400 500;font-display:swap;src:url(fonts/jost.woff2) format("woff2")}
 /* the website's own rules: two faces, five sizes; ivory paper, ink, charcoal bands; the photographs bring the colour */
-:root{color-scheme:light;--ivory:#FFFCF6;--sand:#DED3C4;--stone:#797369;--clay:#C58D72;--ink:#333333;--muted:#5E5950;--dd:"Instrument Serif",Didot,"Times New Roman",serif;--ss:Jost,Futura,"Century Gothic",system-ui,sans-serif;--s:12px;--b:17px;--m:30px;--l:clamp(40px,5.4vw,74px);--xl:clamp(48px,8vw,118px);--pad:max(5vw,22px);--gap:clamp(84px,10vw,140px)}
+:root{color-scheme:light;--pearl:#DCD3C5 linear-gradient(100deg,#D3C9BB 0%,#DCD3C5 16%,#E7E0D5 34%,#DED6C9 50%,#DBD2C4 72%,#DDD4C6 100%);--ivory:#FFFCF6;--sand:#DED3C4;--stone:#797369;--clay:#C58D72;--ink:#333333;--muted:#5E5950;--dd:"Instrument Serif",Didot,"Times New Roman",serif;--ss:Jost,Futura,"Century Gothic",system-ui,sans-serif;--s:12px;--b:17px;--m:30px;--l:clamp(40px,5.4vw,74px);--xl:clamp(48px,8vw,118px);--pad:max(5vw,22px);--gap:clamp(84px,10vw,140px)}
 @media(max-width:760px){:root{--gap:76px;--m:26px}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -68,7 +68,7 @@ html[lang=fa] bdi{white-space:nowrap}
 
 <style>
 /* the silver envelope from the website, on a charcoal page; a tap opens it and the card rises */
-#intro{position:fixed;inset:0;z-index:50;background:#DCD3C5 linear-gradient(100deg,#D3C9BB 0%,#DCD3C5 16%,#E7E0D5 34%,#DED6C9 50%,#DBD2C4 72%,#DDD4C6 100%);display:grid;place-items:center;padding:20px;overflow:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
+#intro{position:fixed;inset:0;z-index:50;background:var(--pearl);display:grid;place-items:center;padding:20px;overflow:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
 #intro.gone{opacity:0;visibility:hidden}
 .env-stage{width:min(88vw,560px);padding-top:min(44%,250px);text-align:center}
 .envelope{position:relative;width:100%;aspect-ratio:3/2;perspective:1600px;cursor:pointer;container-type:inline-size;filter:drop-shadow(0 26px 30px rgba(0,0,0,.35)) drop-shadow(0 4px 6px rgba(0,0,0,.3));-webkit-tap-highlight-color:transparent}
@@ -125,7 +125,7 @@ html[lang=fa] bdi{white-space:nowrap}
 
 <style>
 /* the one orchestrated motion: the names rising on pearl paper, the same as behind the envelope */
-.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px;color:var(--ink);background:#DCD3C5 linear-gradient(100deg,#D3C9BB 0%,#DCD3C5 16%,#E7E0D5 34%,#DED6C9 50%,#DBD2C4 72%,#DDD4C6 100%)}
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px;color:var(--ink);background:var(--pearl)}
 .hero>p,.hero>h1{position:relative;margin:0}
 .hero h1{font:400 var(--xl)/.94 var(--dd);text-transform:uppercase;letter-spacing:.005em;margin:18px 0 26px}
 .hero h1 .amp{font-size:.42em;line-height:1.3;text-transform:none}
@@ -169,7 +169,7 @@ html[lang=fa] bdi{white-space:nowrap}
 .count{max-width:760px;margin:0 auto;padding:calc(var(--gap) * .7) var(--pad) 0;text-align:center}
 .count .lab{margin:0 0 1.4em}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.cd>div{background:rgba(222,211,196,.4);padding:24px 8px 20px}
+.cd>div{background:var(--pearl);padding:24px 8px 20px}
 .cd .n{display:block;font:400 clamp(38px,7vw,64px)/1 var(--dd);font-variant-numeric:lining-nums tabular-nums;min-height:1em}
 .cd .u{display:block;margin-top:.7em;color:var(--muted)}
 @media(max-width:420px){.cd{gap:6px}.cd .u{letter-spacing:.1em;font-size:11px}}
@@ -198,8 +198,8 @@ html[lang=fa] bdi{white-space:nowrap}
 .days .d .n{display:block;font:400 var(--m)/1 var(--dd);font-variant-numeric:lining-nums;margin-top:.15em}
 .days .th{display:block;margin:0 0 .3em}
 .days .ds{display:block;font-size:16px;line-height:1.75;color:var(--muted)}
-.days li.wed{background:#333;color:#EFEAE2;border-bottom-color:#333;padding-inline:clamp(14px,3vw,28px)}
-.days li.wed .w,.days li.wed .ds{color:#B9B1A6}
+.days li.wed{background:var(--pearl);color:var(--ink);border-bottom-color:transparent;padding-inline:clamp(14px,3vw,28px)}
+.days li.wed .w,.days li.wed .ds{color:var(--muted)}
 .week .note{text-align:center;color:var(--muted);font-size:16px;margin:1.8em auto 0;max-width:30em}
 @media(max-width:480px){.days li{grid-template-columns:3.6em minmax(0,1fr)}}
 </style>
@@ -218,18 +218,18 @@ html[lang=fa] bdi{white-space:nowrap}
 </section>
 
 <style>
-/* the castle and the wedding day, on a charcoal band */
-.castle{background:#333;color:#EFEAE2;margin-top:var(--gap);padding:var(--gap) var(--pad)}
+/* the castle and the wedding day, on a pearl band */
+.castle{background:var(--pearl);color:var(--ink);margin-top:var(--gap);padding:var(--gap) var(--pad)}
 .castle .row{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
 .castle img{width:100%;height:auto;aspect-ratio:800/1199;object-fit:cover}
-.castle .lab{color:#B9B1A6;margin:0 0 1.6em}
-.castle h2{color:#F6F2EC}
-.castle .txt>p:not(.lab){font-size:16px;line-height:1.85;color:#D9D2C7;max-width:32em}
-.prog{list-style:none;margin:2.2em 0 2em;padding:0;border-top:1px solid #4a4743}
-.prog li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;padding:.7em 0;border-bottom:1px solid #4a4743;font-size:16px;line-height:1.6}
-.prog .tm{color:#B9B1A6;font-variant-numeric:tabular-nums}
-.prog .key .ev{color:#F6F2EC}
-.castle .map{color:#F6F2EC;text-underline-offset:.5em}
+.castle .lab{color:var(--muted);margin:0 0 1.6em}
+.castle h2{color:var(--ink)}
+.castle .txt>p:not(.lab){font-size:16px;line-height:1.85;color:var(--ink);max-width:32em}
+.prog{list-style:none;margin:2.2em 0 2em;padding:0;border-top:1px solid rgba(51,51,51,.2)}
+.prog li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;padding:.7em 0;border-bottom:1px solid rgba(51,51,51,.2);font-size:16px;line-height:1.6}
+.prog .tm{color:var(--muted);font-variant-numeric:tabular-nums}
+.prog .key .ev{color:var(--ink)}
+.castle .map{color:var(--ink);text-underline-offset:.5em}
 /* on a phone, as the website's spreads: the heading, then the photograph, then the text */
 @media(max-width:860px){
   .castle .row{display:flex;flex-direction:column;gap:0}
@@ -311,14 +311,14 @@ html[lang=fa] bdi{white-space:nowrap}
 </section>
 
 <style>
-/* the reply, on charcoal, as on the website */
-.reply{background:#333;color:var(--ivory);text-align:center;padding:var(--gap) 22px;margin-top:var(--gap)}
+/* the reply, on pearl */
+.reply{background:var(--pearl);color:var(--ink);text-align:center;padding:var(--gap) 22px;margin-top:var(--gap)}
 .reply h2{max-width:13em;margin:0 auto .45em}
-.reply .last{color:#e9e3d8;max-width:42em;margin:0 auto 2.2em}
-.reply .must{color:#e9e3d8;max-width:31em;margin:0 auto 2.4em;font-size:16px;line-height:1.85}
-.btn{display:inline-block;padding:1.25em 2.4em;background:var(--ivory);color:var(--ink);text-decoration:none;transition:background-color .3s}
-.btn:hover{background:var(--sand)}
-.reply .small{color:#d3cdc3;max-width:34rem;margin:2.4em auto 0;font-size:16px;line-height:1.8}
+.reply .last{color:var(--ink);max-width:42em;margin:0 auto 2.2em}
+.reply .must{color:var(--ink);max-width:31em;margin:0 auto 2.4em;font-size:16px;line-height:1.85}
+.btn{display:inline-block;padding:1.25em 2.4em;background:var(--ink);color:var(--ivory);text-decoration:none;transition:background-color .3s}
+.btn:hover{background:#4a4743}
+.reply .small{color:var(--muted);max-width:34rem;margin:2.4em auto 0;font-size:16px;line-height:1.8}
 .reply .small+.small{margin-top:1em}
 </style>
 <section class="reply" id="reply">
