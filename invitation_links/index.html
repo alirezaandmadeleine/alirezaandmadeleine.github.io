@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Invitation links</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-it.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:400 500;font-display:swap;src:url(fonts/jost.woff2) format("woff2")}
+@font-face{font-family:Vazirmatn;font-weight:400;font-display:swap;src:url(fonts/vazir-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+:root{color-scheme:light;--ivory:#FFFCF6;--ink:#333333;--muted:#5E5950;--stone:#797369;--clay:#C58D72;--silver:#C9CBCF;--pearl:#DCD3C5 linear-gradient(100deg,#D3C9BB 0%,#DCD3C5 16%,#E7E0D5 34%,#DED6C9 50%,#DBD2C4 72%,#DDD4C6 100%);--dd:"Instrument Serif",Vazirmatn,Didot,"Times New Roman",serif;--ss:Jost,Vazirmatn,Futura,"Century Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.7 var(--ss);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.lab{font:400 12px/1.6 var(--ss);text-transform:uppercase;letter-spacing:.2em;color:var(--muted)}
+
+/* the head, on the pearl paper of the invitation */
+header{background:var(--pearl);text-align:center;padding:64px 22px 56px}
+h1{font:400 clamp(40px,8vw,64px)/1 var(--dd);text-transform:uppercase;letter-spacing:.005em;margin:.35em 0 .4em}
+header p:last-child{max-width:31em;margin:0 auto;font-size:16px;line-height:1.8}
+
+main{max-width:760px;margin:0 auto;padding:48px 22px 80px}
+.row{margin:0 0 28px}
+.row>.lab{display:block;margin:0 0 .8em}
+
+/* the language of the invitation: two silver buttons, the chosen one ink */
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.langs button{font:400 16px/1.35 var(--ss);min-height:44px;padding:8px 18px;border:0;border-radius:2px;background:var(--silver);color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s}
+.langs button:hover{background:#BDBFC3}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--ivory)}
+
+textarea{display:block;width:100%;min-height:9.5em;padding:14px 16px;font:400 17px/1.7 var(--ss);color:var(--ink);background:#fff;border:1px solid #CFC6B8;border-radius:2px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--ink)}
+.hint{margin:.7em 0 0;font-size:15px;color:var(--muted)}
+
+/* one card for each invitation: the names as they appear on the card in the envelope, the link, and what to do with it */
+.list{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:12px}
+.inv{background:var(--pearl);padding:22px 22px 20px}
+.inv .for{display:block;margin:0 0 .35em}
+.inv .who{display:block;font:400 clamp(26px,4.6vw,32px)/1.15 var(--dd);margin:0 0 .55em;overflow-wrap:anywhere}
+.inv .who i{font-style:italic}
+.inv[data-lang=fa] .who{font-family:Vazirmatn,var(--ss);font-size:22px;line-height:1.7;text-transform:none}
+.inv .url{display:block;font-size:14px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;margin:0 0 1em;user-select:all;-webkit-user-select:all}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font:400 12px/1.6 var(--ss);text-transform:uppercase;letter-spacing:.18em;color:var(--ink);background:var(--silver);border:0;border-radius:2px;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn:hover{background:#BDBFC3}
+.btn.done{background:var(--ink);color:var(--ivory)}
+.empty{margin:36px 0 0;color:var(--muted);text-align:center}
+.all{margin:22px 0 0;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:0 22px 64px}
+@media(max-width:480px){header{padding:52px 18px 44px}main{padding:36px 16px 64px}.inv{padding:20px 18px 18px}.btn{padding:0 14px;letter-spacing:.14em}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <p class="lab">Alireza and Madeleine, 27 May 2027</p>
+  <h1>Invitation links</h1>
+  <p>Each link opens the invitation with the guests' names on the card inside the envelope and at the top of the letter.</p>
+</header>
+
+<main>
+  <div class="row">
+    <span class="lab" id="lang-l">Invitation in</span>
+    <div class="langs" role="group" aria-labelledby="lang-l">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="fa" aria-pressed="false">Persian · فارسی</button>
+    </div>
+  </div>
+  <div class="row">
+    <label class="lab" for="names">Guests, one invitation per line</label>
+    <textarea id="names" dir="auto" spellcheck="false" placeholder="Anna, Tom&#10;Lasse&#10;Mina, Reza"></textarea>
+    <p class="hint">Separate several names with commas, and they are joined with “and” for you. For the Persian invitation, write the names in Persian.</p>
+  </div>
+
+  <ul class="list" id="list" aria-live="polite"></ul>
+  <p class="empty" id="empty">The links appear here as you write the names.</p>
+  <p class="all" id="all-w" hidden><button type="button" class="btn" id="all">Copy all links</button></p>
+</main>
+<footer>The names stay in this browser. Nothing is sent anywhere until you share a link.</footer>
+
+<script>
+{
+  const BASE = { en: 'https://alirezaandmadeleine.com/invitation/', fa: 'https://alirezaandmadeleine.com/invitation_farsi/' };
+  const AND = { en: ' and ', fa: ' و ' }, SEP = { en: ', ', fa: '، ' }, FOR = { en: 'An invitation for', fa: 'دعوت‌نامه برای' };
+  const ta = document.getElementById('names'), list = document.getElementById('list'), empty = document.getElementById('empty'), allW = document.getElementById('all-w');
+  const KEY = 'invitation-links';
+  let lang = 'en';
+
+  /* the names of one line, joined the way the invitation writes them */
+  const phrase = line => {
+    const parts = line.split(/[,،;]+/).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    if (parts.length < 2) return parts[0] || '';
+    return parts.slice(0, -1).join(SEP[lang]) + AND[lang] + parts[parts.length - 1];
+  };
+  const link = p => BASE[lang] + '?to=' + encodeURIComponent(p).replace(/%20/g, '+');
+
+  /* the names as they look on the card: as written, with an italic "and" */
+  const setWho = (el, p) => {
+    el.textContent = '';
+    p.split(/\s(and|&)\s/i).forEach((part, i) => {
+      if (i % 2) { const it = document.createElement('i'); it.textContent = part; el.append(' ', it, ' '); }
+      else el.append(part);
+    });
+  };
+
+  const copy = async (text, btn, label) => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      t.remove();
+    }
+    btn.textContent = ok ? 'Copied' : 'Select the link to copy';
+    btn.classList.toggle('done', ok);
+    setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1600);
+  };
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ lang, text: ta.value })); } catch (e) {} };
+
+  const render = () => {
+    const rows = ta.value.split('\n').map(phrase).filter(Boolean);
+    list.textContent = '';
+    rows.forEach(p => {
+      const url = link(p);
+      const li = document.createElement('li'); li.className = 'inv'; li.dataset.lang = lang;
+      const f = document.createElement('span'); f.className = 'lab for'; f.textContent = FOR[lang]; f.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      const w = document.createElement('span'); w.className = 'who'; w.dir = 'auto'; setWho(w, p);
+      const u = document.createElement('span'); u.className = 'url'; u.textContent = url;
+      const acts = document.createElement('div'); acts.className = 'acts';
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'btn'; c.textContent = 'Copy link';
+      c.addEventListener('click', () => copy(url, c, 'Copy link'));
+      const o = document.createElement('a'); o.className = 'btn'; o.href = url; o.target = '_blank'; o.rel = 'noopener'; o.textContent = 'Open';
+      const wa = document.createElement('a'); wa.className = 'btn'; wa.href = 'https://wa.me/?text=' + encodeURIComponent(url); wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'Send on WhatsApp';
+      acts.append(c, o, wa);
+      li.append(f, w, u, acts);
+      list.append(li);
+    });
+    empty.hidden = rows.length > 0;
+    allW.hidden = rows.length < 2;
+  };
+
+  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    document.querySelectorAll('.langs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render(); save();
+  }));
+  ta.addEventListener('input', () => { render(); save(); });
+
+  /* every line as names, a tab and the link, ready to paste into a spreadsheet */
+  const all = document.getElementById('all');
+  all.addEventListener('click', () => {
+    const text = ta.value.split('\n').map(phrase).filter(Boolean).map(p => p + '\t' + link(p)).join('\n');
+    copy(text, all, 'Copy all links');
+  });
+
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s) { ta.value = s.text || ''; if (s.lang === 'fa') document.querySelector('.langs [data-lang=fa]').click(); }
+  } catch (e) {}
+  render();
+}
+</script>
+</body>
+</html>
