@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Invitation links</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,163 +12,96 @@
 @font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument.woff2) format("woff2")}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-it.woff2) format("woff2")}
 @font-face{font-family:Jost;font-weight:400 500;font-display:swap;src:url(fonts/jost.woff2) format("woff2")}
-@font-face{font-family:Vazirmatn;font-weight:400;font-display:swap;src:url(fonts/vazir-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
-:root{color-scheme:light;--ivory:#FFFCF6;--ink:#333333;--muted:#5E5950;--stone:#797369;--clay:#C58D72;--silver:#C9CBCF;--pearl:#DCD3C5 linear-gradient(100deg,#D3C9BB 0%,#DCD3C5 16%,#E7E0D5 34%,#DED6C9 50%,#DBD2C4 72%,#DDD4C6 100%);--dd:"Instrument Serif",Vazirmatn,Didot,"Times New Roman",serif;--ss:Jost,Vazirmatn,Futura,"Century Gothic",system-ui,sans-serif}
+@font-face{font-family:Vazirmatn;font-weight:400;font-display:swap;src:url(fonts/vazir-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+:root{color-scheme:light;--ivory:#FFFCF6;--ink:#333333;--noir:#333333;--muted:#5E5950;--stone:#7C766C;--clay:#C58D72}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.7 var(--ss);-webkit-font-smoothing:antialiased}
-:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
-.lab{font:400 12px/1.6 var(--ss);text-transform:uppercase;letter-spacing:.2em;color:var(--muted)}
-
-/* the head, on the pearl paper of the invitation */
-header{background:var(--pearl);text-align:center;padding:64px 22px 56px}
-h1{font:400 clamp(40px,8vw,64px)/1 var(--dd);text-transform:uppercase;letter-spacing:.005em;margin:.35em 0 .4em}
-header p:last-child{max-width:31em;margin:0 auto;font-size:16px;line-height:1.8}
-
-main{max-width:760px;margin:0 auto;padding:48px 22px 80px}
-.row{margin:0 0 28px}
-.row>.lab{display:block;margin:0 0 .8em}
-
-/* the language of the invitation: two silver buttons, the chosen one ink */
-.langs{display:flex;flex-wrap:wrap;gap:8px}
-.langs button{font:400 16px/1.35 var(--ss);min-height:44px;padding:8px 18px;border:0;border-radius:2px;background:var(--silver);color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s}
-.langs button:hover{background:#BDBFC3}
-.langs button[aria-pressed=true]{background:var(--ink);color:var(--ivory)}
-
-textarea{display:block;width:100%;min-height:9.5em;padding:14px 16px;font:400 17px/1.7 var(--ss);color:var(--ink);background:#fff;border:1px solid #CFC6B8;border-radius:2px;resize:vertical}
-textarea:focus{outline:none;border-color:var(--ink)}
-.hint{margin:.7em 0 0;font-size:15px;color:var(--muted)}
-
-/* one card for each invitation: the names as they appear on the card in the envelope, the link, and what to do with it */
-.list{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:12px}
-.inv{background:var(--pearl);padding:22px 22px 20px}
-.inv .for{display:block;margin:0 0 .35em}
-.inv .who{display:block;font:400 clamp(26px,4.6vw,32px)/1.15 var(--dd);margin:0 0 .55em;overflow-wrap:anywhere}
-.inv .who i{font-style:italic}
-.inv[data-lang=fa] .who{font-family:Vazirmatn,var(--ss);font-size:22px;line-height:1.7;text-transform:none}
-.inv .url{display:block;font-size:14px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;margin:0 0 1em;user-select:all;-webkit-user-select:all}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font:400 12px/1.6 var(--ss);text-transform:uppercase;letter-spacing:.18em;color:var(--ink);background:var(--silver);border:0;border-radius:2px;text-decoration:none;cursor:pointer;transition:background-color .2s}
-.btn:hover{background:#BDBFC3}
-.btn.done{background:var(--ink);color:var(--ivory)}
-.empty{margin:36px 0 0;color:var(--muted);text-align:center}
-.all{margin:22px 0 0;text-align:center}
-footer{text-align:center;color:var(--muted);font-size:15px;padding:0 22px 64px}
-@media(max-width:480px){header{padding:52px 18px 44px}main{padding:36px 16px 64px}.inv{padding:20px 18px 18px}.btn{padding:0 14px;letter-spacing:.14em}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html,body{margin:0;background:var(--ivory);color:var(--ink)}
+body{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:40px 22px;font:17px/1.7 Jost,Futura,"Century Gothic",system-ui,sans-serif}
+body.trying .ask,body.trying .alt{display:none}
+body.trying form{visibility:hidden}
+/* on a slow connection the page can take a while: after a moment, a line says it is coming */
+.wait{display:none;margin:0;color:var(--muted)}
+.wait span,.nos span{display:block;text-wrap:balance}
+.nos{margin:0}
+body.trying .wait{display:block;opacity:0;animation:wait-in .5s 1.2s forwards}
+@keyframes wait-in{to{opacity:1}}
+@media (prefers-reduced-motion: reduce){body.trying .wait{animation-duration:0s}}
+main{width:100%;max-width:27rem;text-align:center}
+.cal{display:block;height:clamp(120px,34vw,156px);width:auto;margin:0 auto 1.9em;fill:var(--ink)}
+.date{font-size:12px;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 1.4em}
+h1{font:400 clamp(44px,11vw,72px)/1 "Instrument Serif",Didot,"Times New Roman",serif;text-transform:uppercase;margin:0 0 .8em}
+h1 i{display:block;font-size:.5em;text-transform:none;margin:.12em 0 .18em}
+.ask{margin:0;text-wrap:balance}
+.alt{color:var(--muted);font-size:15px;margin:.2em 0 0}
+[lang=fa]{font-family:Vazirmatn,Jost,sans-serif}
+form{margin:2em 0 0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input{width:100%;height:48px;font:inherit;text-align:center;letter-spacing:.08em;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--stone);border-radius:0;padding:0 4px}
+input:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+button{min-height:48px;padding:0 34px;border:0;border-radius:0;background:#C9CBCF;color:var(--ink);transition:background-color .3s;font:400 12px/1.6 Jost,Futura,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+button:hover{background:#BDBFC3}
+button:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+button[disabled]{opacity:.6;cursor:wait}
+.err{min-height:1.7em;margin:0;color:#8f4a33;font-size:15px}
+.err span{display:block}
 </style>
+<noscript><style>.wait{display:none!important}</style></noscript>
 </head>
-<body>
-<header>
-  <p class="lab">Alireza and Madeleine, 27 May 2027</p>
-  <h1>Invitation links</h1>
-  <p>Each link opens the invitation with the guests' names on the card inside the envelope and at the top of the letter.</p>
-</header>
-
+<body class="trying">
 <main>
-  <div class="row">
-    <span class="lab" id="lang-l">Invitation in</span>
-    <div class="langs" role="group" aria-labelledby="lang-l">
-      <button type="button" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" data-lang="fa" aria-pressed="false">Persian · فارسی</button>
-    </div>
-  </div>
-  <div class="row">
-    <label class="lab" for="names">Guests, one invitation per line</label>
-    <textarea id="names" dir="auto" spellcheck="false" placeholder="Anna, Tom&#10;Lasse&#10;Mina, Reza"></textarea>
-    <p class="hint">Separate several names with commas, and they are joined with “and” for you. For the Persian invitation, write the names in Persian.</p>
-  </div>
-
-  <ul class="list" id="list" aria-live="polite"></ul>
-  <p class="empty" id="empty">The links appear here as you write the names.</p>
-  <p class="all" id="all-w" hidden><button type="button" class="btn" id="all">Copy all links</button></p>
+  <svg class="cal" viewBox="0 0 90.06 100" role="img" aria-label="تو مرا جان و جهانی" lang="fa" focusable="false"><path fill-rule="evenodd" d="M34.45 21.68C34.34 21.69 34.21 21.68 34.13 21.58C33.91 21.33 34.56 20.86 34.73 20.71C35.61 19.92 36.61 19.29 37.57 18.6C37.79 18.44 38.03 18.31 38.26 18.16C40.88 16.41 43.35 15.26 44.81 12.27C44.91 12.07 45.35 11.07 45.13 10.91C44.88 10.72 43.7 11.27 43.35 11.33C41.97 11.6 39.91 10.68 39.75 9.14C39.67 8.3 40.32 7.01 40.67 6.25C40.89 5.78 41.11 5.32 41.35 4.86C41.95 3.73 43.17 1.35 44.23 0.69C44.83 0.31 45.54 0.26 46.21 0.45C46.52 0.54 46.82 0.66 47.09 0.82C49.76 2.44 49.08 6.61 48.5 9.15C47.97 11.5 46.99 13.72 45.75 15.77C45.16 16.74 44.53 17.76 43.59 18.44C42.34 19.34 39.77 20.02 38.25 20.53C37.44 20.8 36.62 21.03 35.8 21.28C35.37 21.42 34.91 21.66 34.45 21.68ZM51.76 96.06C51.57 95.8 51.64 95.4 51.67 95.1C51.75 94.4 51.84 93.7 51.94 93C52.16 91.39 52.26 89.74 52.35 88.1C52.38 87.45 52.5 86.08 52.39 85.48C52.07 85.53 51.76 85.78 51.49 85.94C50.88 86.29 50.28 86.64 49.67 86.98C47.89 87.97 46.05 88.81 44.18 89.6C43.66 89.81 42.27 90.53 41.78 90.52C41.95 90.19 42.37 90.01 42.68 89.85C43.26 89.55 43.82 89.21 44.38 88.88C46.32 87.73 48.19 86.47 50.07 85.24C50.59 84.9 51.1 84.54 51.62 84.21C51.82 84.09 52.23 83.89 52.35 83.7C52.48 83.49 52.34 82.19 52.34 81.86C52.3 80.22 52.24 78.59 52.24 76.95C52.24 73.76 52.29 70.58 52.73 67.42C52.94 65.98 53.2 64.55 53.49 63.12C53.64 62.38 53.87 61.63 53.94 60.88C53.57 60.75 52.95 60.83 52.53 60.78C51.57 60.66 50.62 60.43 49.75 60C46.29 58.32 45.91 54.51 46.1 51.11C46.14 50.37 46.2 49.63 46.27 48.9C46.32 48.5 46.43 48.04 46.34 47.64C45.86 47.8 45.4 48.1 44.94 48.31C44.13 48.7 43.29 49 42.43 49.25C39.12 50.2 35.12 49.84 32.34 47.7C29.25 45.33 28.82 41.47 29.09 37.86C29.19 36.52 29.36 35.21 29.66 33.9C29.86 33.01 30.11 32.13 30.39 31.26C30.74 30.14 31.14 29.02 31.61 27.94C32.2 26.58 32.78 25.21 33.56 23.95C33.86 23.47 34.16 22.86 34.63 22.53C34.75 22.46 34.88 22.41 35.01 22.48C35.46 22.7 35.19 23.47 35.05 23.81C34.86 24.25 34.63 24.67 34.43 25.1C33.86 26.33 33.29 27.6 32.85 28.89C31.94 31.53 31.42 34.47 32.36 37.17C32.71 38.15 33.25 39.06 34.01 39.78C34.58 40.31 35.22 40.79 35.92 41.15C38.1 42.28 40.64 42.32 43.02 41.92C43.52 41.84 44 41.71 44.49 41.6C45.2 41.45 45.9 41.21 46.58 40.95C46.76 40.88 47.15 40.82 47.25 40.64C47.37 40.4 47.39 39.75 47.43 39.47C47.53 38.69 47.67 37.9 47.83 37.13C48.33 34.78 49.04 32.45 49.87 30.19C50.16 29.4 50.42 28.59 50.71 27.79C50.79 27.56 50.98 27.1 51.31 27.27C51.59 27.41 51.59 27.79 51.58 28.06C51.57 28.8 51.44 29.53 51.37 30.27C51.18 32.34 50.92 34.42 50.64 36.48C50.58 36.96 50.22 39.17 50.26 39.45C51.06 39.23 52.81 37.73 53.42 37.1C55.79 34.63 57.06 31.56 57.21 28.14C57.31 25.74 56.82 23.33 57.32 20.94C57.74 18.98 58.51 17.02 59.38 15.21C59.56 14.85 60.07 13.58 60.49 13.55C60.82 13.54 60.9 13.94 60.9 14.19C60.93 14.92 60.85 15.66 60.79 16.38C60.59 18.7 60.52 21.02 60.33 23.34C60.27 24.14 60.22 24.95 60.1 25.75C59.96 26.63 59.86 27.51 59.68 28.38C58.8 32.71 57.06 36.69 54.54 40.32C53.61 41.66 52.55 42.95 51.38 44.08C50.95 44.49 50.52 44.9 50.09 45.3C49.93 45.44 49.63 45.6 49.54 45.8C49.29 46.42 49.54 48.42 49.72 49.09C50.16 50.77 51.15 52.32 52.79 53.02C53.06 53.13 54.16 53.48 54.39 53.34C54.55 53.25 54.92 52.5 55.03 52.3C55.54 51.39 56.05 50.48 56.58 49.58C57.56 47.89 58.92 45.73 60.45 44.5C61.18 43.91 62.11 43.36 63.07 43.28C64.4 43.16 65.46 43.73 66.7 44.08C67.64 44.35 68.59 44.49 69.53 44.15C69.81 44.05 70.18 43.91 70.36 44.25C70.59 44.7 70.29 45.34 70.1 45.75C69.52 47.07 68.37 47.97 67.51 49.09C66.46 50.46 65.6 51.96 64.6 53.37C63.39 55.04 62.18 56.41 60.65 57.8C59.71 58.64 58.63 59.41 57.5 59.97C57.11 60.17 56.7 60.34 56.29 60.49C56.14 60.54 55.86 60.57 55.76 60.69C55.68 60.78 55.68 61.75 55.66 61.94C55.58 63.14 55.58 64.35 55.49 65.55C55.4 66.67 55.39 67.81 55.36 68.93C55.29 71.43 55.28 73.92 55.2 76.41C55.17 77.54 55.13 78.67 55.07 79.8C55.05 80.21 54.94 81.18 55.04 81.54C55.38 81.35 55.64 80.99 55.92 80.73C56.65 80.02 57.34 79.24 57.95 78.43C58.26 78.02 58.61 77.63 58.91 77.21C59.59 76.26 60.2 75.26 60.83 74.28C61.51 73.23 62.21 72.19 62.9 71.15C64.36 68.95 66.01 66.85 67.85 64.95C69.27 63.49 70.86 62.2 72.24 60.71C73.48 59.35 74.39 57.76 75.33 56.19C75.62 55.7 76.06 54.64 76.67 54.55C76.95 54.5 77.24 54.73 77.44 54.89C77.96 55.33 78.43 55.83 78.9 56.33C79.69 57.15 80.79 58.21 81.05 59.35C81.4 60.84 79.86 63.06 79.02 64.22C78.65 64.73 78.26 65.29 77.68 65.59C76.87 66.02 75.85 65.85 74.97 65.87C74.55 65.88 74.12 65.92 73.7 65.98C72.24 66.18 70.78 66.84 69.6 67.72C66.76 69.84 64.51 73.07 62.57 76.01C62.06 76.79 61.54 77.56 61.03 78.33C60.66 78.89 60.31 79.47 59.89 79.99C58.98 81.11 57.48 82.08 56.3 82.91C55.97 83.14 55.09 83.62 54.88 83.86C54.74 84.02 54.75 84.53 54.72 84.74C54.61 85.53 54.5 86.31 54.39 87.09C54.08 89.32 53.42 91.47 52.74 93.6C52.58 94.08 52.07 95.77 51.76 96.06ZM45.38 31.87C44.82 31.95 43.84 31.09 43.41 30.76C42.91 30.37 42.44 29.93 41.95 29.52C41.68 29.29 41.33 29.02 41.23 28.65C41.1 28.2 41.45 27.66 41.66 27.28C42.2 26.28 42.7 25.26 43.25 24.27C43.62 23.61 44 22.97 44.37 22.31C44.49 22.1 44.65 21.72 44.94 21.7C45.32 21.68 46.51 22.62 46.84 22.89C47.69 23.54 48.57 24.31 48.89 25.36C49.37 26.9 48.17 28.89 47.24 30.05C46.89 30.49 45.92 31.79 45.38 31.87ZM15.49 77.17C15.05 77.26 14.62 77.55 14.2 77.72C13.85 77.86 13.5 77.99 13.14 78.11C11.76 78.59 10.28 78.75 8.83 78.59C8.01 78.5 7.16 78.32 6.38 78C5.5 77.64 4.66 77.2 3.92 76.6C1.47 74.61 0.45 71.41 0.35 68.36C0.25 65.5 1.05 62.65 2 59.98C3.33 56.22 5.04 52.62 6.87 49.08C7.02 48.77 7.75 47.47 7.76 47.23C7.76 47.07 7.57 46.92 7.5 46.79C7.38 46.57 7.35 46.3 7.4 46.06C7.59 45.06 8.63 43.11 9.12 42.15C9.37 41.68 9.81 40.81 10.19 40.48C11.17 39.62 12.69 41.15 13.33 41.84C13.7 42.25 14.33 42.99 14.49 43.51C14.91 44.82 13.87 46.52 13.21 47.61C12.88 48.16 12.16 49.37 11.46 49.43C10.66 49.5 9.5 48.17 8.8 47.94C8.48 48.41 8.27 49.12 8.05 49.65C7.6 50.71 7.13 51.75 6.7 52.81C6.35 53.67 5.96 54.51 5.62 55.38C4.96 57.03 4.22 58.65 3.84 60.41C3.12 63.67 3.71 67.82 6.79 69.7C7.58 70.18 8.45 70.47 9.35 70.66C10.42 70.9 11.59 70.93 12.69 70.82C13 70.79 14.41 70.65 14.57 70.47C14.71 70.32 14.69 69.48 14.7 69.24C14.75 68.17 14.86 67.09 14.98 66.02C15.5 61.41 15.82 56.7 17.23 52.25C17.72 50.72 18.31 49.2 18.99 47.74C19.09 47.51 19.55 46.36 19.86 46.53C20.15 46.69 20 47.67 19.97 47.96C19.79 49.38 19.64 50.81 19.46 52.23C19.3 53.48 19.17 54.73 19.02 55.99C18.66 58.79 18.29 61.59 18.14 64.42C18.08 65.55 18.06 66.68 18.07 67.82C18.07 68.29 18.05 69.12 18.18 69.54C18.85 69.46 19.88 68.87 20.47 68.51C22.27 67.4 23.88 65.94 24.79 64C25.17 63.17 25.69 61.67 25.16 60.81C24.81 60.26 23.94 59.91 23.36 59.65C21.46 58.76 19.39 58.14 19.76 55.56C19.98 54.01 20.75 52.55 21.44 51.16C22.21 49.6 22.95 48.01 23.7 46.43C24.37 45.02 25.09 43.45 25.08 41.86C25.07 40.29 24.29 38.8 23.48 37.49C23.25 37.11 22.38 35.94 22.33 35.61C22.25 35.15 22.51 34.69 22.66 34.26C23.02 33.28 23.42 32.31 23.79 31.33C24.1 30.52 24.43 29.7 24.79 28.92C24.93 28.62 25.13 28.23 25.52 28.29C26.47 28.42 27.51 30.29 27.88 31.09C29.37 34.34 28.99 38.17 27.78 41.45C27.45 42.35 27.04 43.21 26.67 44.09C26.07 45.5 25.49 46.92 24.92 48.33C24.68 48.94 24.41 49.53 24.18 50.13C24.1 50.33 23.91 50.63 23.97 50.86C24.04 51.19 24.42 51.41 24.68 51.59C25.35 52.03 26.08 52.38 26.72 52.87C28.16 53.96 28.4 55.48 28.27 57.19C27.96 60.99 26.65 64.96 24.69 68.22C24.09 69.22 23.45 70.17 22.74 71.09C22.42 71.5 21.63 72.41 21.46 72.83C21.86 73.07 22.84 73.08 23.31 73.05C25.19 72.96 26.29 71.99 27.51 70.67C28.68 69.42 29.73 68.04 31.66 68.22C32.85 68.34 33.85 69.07 34.54 70C34.78 70.31 35.01 70.85 35.24 71.1C35.52 70.86 35.7 70.44 35.9 70.14C36.38 69.44 36.85 68.74 37.36 68.07C37.77 67.52 38.22 66.98 38.71 66.49C38.99 66.2 39.57 65.74 39.78 65.45C39.49 65.1 38.98 64.87 38.59 64.65C37.37 63.95 35.45 63.19 34.07 63.75C32.86 64.24 32.62 65.15 31.77 65.92C31.48 66.18 31.01 66.21 31.05 65.69C31.1 65.1 31.55 64.35 31.84 63.83C32.76 62.15 34.18 60.25 36.35 60.5C38.07 60.7 39.32 61.94 41.35 62.09C42.39 62.17 43.42 61.96 44.35 61.49C44.7 61.32 45.08 60.91 45.43 60.81C45.77 60.7 46.03 60.97 46.09 61.29C46.27 62.25 45.1 64 44.5 64.73C43.98 65.36 42.21 66.6 41.43 67.29C39.81 68.72 38.36 70.38 37.07 72.12C35.15 74.72 34.54 76.68 33.43 79.62C33.19 80.26 33 80.91 32.75 81.55C32.67 81.75 32.53 82.11 32.26 82.13C31.97 82.14 31.9 81.72 31.89 81.5C31.87 80.8 32 80.06 32.11 79.36C32.22 78.6 32.35 77.85 32.41 77.08C32.51 75.89 32.52 74.74 31.54 73.89C31.3 73.68 31.04 73.5 30.74 73.37C30.42 73.24 30.09 73.16 29.74 73.14C28.23 73.05 27.25 74.21 26.4 75.29C25.72 76.17 25.12 77.1 24.37 77.93C22.84 79.64 20.55 80.98 18.22 80.14C17.71 79.96 17.22 79.67 16.83 79.3C16.1 78.63 15.89 78.03 15.49 77.17ZM82.69 49C82.99 48.77 83.18 48.35 83.38 48.03C83.81 47.37 84.24 46.71 84.66 46.05C84.9 45.68 85.13 45.22 85.5 44.95C86.04 44.55 86.67 44.94 87.13 45.27C88.11 45.95 89.46 47.18 89.69 48.4C89.97 49.88 88.44 51.91 87.5 52.96C87.15 53.35 86.52 54.07 85.94 53.96C85.5 53.88 85.17 53.53 84.84 53.25C84.26 52.76 83.02 51.48 82.52 51.17C82.24 51.44 82.07 51.88 81.88 52.21C81.48 52.93 81.09 53.65 80.61 54.31C80.32 54.71 79.87 55.25 79.32 55.2C78.67 55.15 77.49 54.1 76.94 53.68C76.52 53.36 75.59 52.84 75.47 52.31C75.35 51.81 75.79 51.15 76.02 50.72C76.65 49.54 77.28 48.36 77.91 47.19C78.16 46.71 78.49 46.04 79.12 46.07C79.59 46.08 80.01 46.45 80.36 46.72C80.98 47.21 81.54 47.77 82.09 48.35C82.29 48.56 82.47 48.8 82.69 49ZM56.2 53.37C56.72 53.51 57.86 53.28 58.4 53.15C60.53 52.64 62.5 51.44 64 49.86C64.5 49.34 64.96 48.8 65.37 48.21C65.46 48.06 65.76 47.73 65.65 47.55C65.54 47.36 65.25 47.25 65.07 47.15C64.51 46.85 63.92 46.61 63.31 46.48C61.15 46.03 60.02 47.1 58.87 48.76C58.34 49.53 57.85 50.33 57.4 51.16C57.08 51.72 56.38 52.81 56.2 53.37ZM55.75 55.66C55.4 56.55 54.93 59.36 54.73 60.44C54.62 61.07 54.31 62.85 54.38 63.41C54.62 63.03 54.76 62.23 54.86 61.78C55.19 60.36 55.35 59.24 55.56 57.81C55.62 57.38 55.82 56.02 55.75 55.66ZM71.64 84.18C71.23 84.17 70.8 84.44 70.42 84.55C69.31 84.86 68.31 84.93 67.34 84.21C66.38 83.49 66.19 82.42 66.49 81.32C66.92 79.74 68.54 76.69 69.62 75.45C70.25 74.72 71.12 74.1 72.13 74.12C73.25 74.16 74.17 74.99 74.74 75.88C74.9 76.13 75.01 76.44 75.21 76.67C75.42 76.53 75.6 76.31 75.73 76.09C76.39 74.96 75.71 73.66 75.71 72.46C75.71 71.47 76.19 70.61 76.63 69.75C77.22 68.61 77.8 67.45 78.41 66.32C78.64 65.87 78.88 65.42 79.1 64.97C79.17 64.82 79.26 64.54 79.44 64.48C79.75 64.37 79.76 65.04 79.76 65.2C79.75 66.1 79.74 66.99 79.75 67.89C79.76 70.81 79.74 73.1 78.68 75.89C78.41 76.58 78.12 77.27 77.77 77.92C77.33 78.74 76.84 79.56 76.22 80.26C76.04 80.46 75.17 81.26 75.12 81.38C74.96 81.78 74.9 82.45 74.8 82.89C74.69 83.38 74.56 83.86 74.43 84.34C73.68 87.03 72.42 89.97 70.13 91.7C68.45 92.97 65.91 93.58 63.9 94.21C63.6 94.31 62 94.76 61.85 94.85C61.81 94.87 61.77 94.91 61.75 94.96C61.68 95.11 61.66 95.27 61.6 95.42C61.52 95.65 61.41 95.87 61.3 96.1C60.88 96.98 60.21 98.09 59.59 98.85C59.36 99.13 59.08 99.57 58.69 99.64C58.32 99.72 57.91 99.43 57.62 99.23C57.16 98.92 56.7 98.6 56.25 98.28C55.75 97.91 55.19 97.56 54.76 97.12C54.26 96.62 54.75 95.88 54.97 95.36C55.48 94.17 56.2 92.77 56.87 91.66C57.14 91.22 57.45 90.61 58.01 90.48C59.06 90.24 60.42 91.76 60.95 92.53C61.06 92.68 61.6 93.6 61.7 93.61C61.86 93.63 62.37 93.29 62.53 93.19C63.24 92.8 63.94 92.39 64.64 91.97C66.97 90.55 69.2 89.21 70.64 86.81C71.08 86.08 71.6 85.05 71.64 84.18ZM39.08 92.33C38.59 92.35 37.69 91.61 37.28 91.33C36.8 90.98 36.32 90.63 35.83 90.28C35.6 90.12 35.28 89.94 35.15 89.67C34.98 89.29 35.2 88.82 35.34 88.47C35.71 87.54 36.16 86.64 36.63 85.77C37.06 85 37.82 83.32 38.82 83.29C39.61 83.27 40.38 83.97 40.85 84.52C41.39 85.14 42.02 85.88 42.19 86.7C42.4 87.76 41.48 89.44 40.94 90.33C40.59 90.91 39.83 92.3 39.08 92.33Z"/></svg>
+  <p class="date">Invitation links</p>
+  <h1>Alireza <i>and</i> Madeleine</h1>
+  <p class="wait"><span>One moment, the link maker is opening.</span></p>
+  <noscript><p class="nos"><span>Please allow JavaScript to open this page.</span></p></noscript>
+  <p class="ask">Please enter the password for the invitation links.</p>
+  <form id="f">
+    <label class="vh" for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <button type="submit" id="go">Open</button>
+    <p class="err" id="err" role="alert" aria-live="polite"></p>
+  </form>
 </main>
-<footer>The names stay in this browser. Nothing is sent anywhere until you share a link.</footer>
-
 <script>
-{
-  const BASE = { en: 'https://alirezaandmadeleine.com/invitation/', fa: 'https://alirezaandmadeleine.com/invitation_farsi/' };
-  const AND = { en: ' and ', fa: ' و ' }, SEP = { en: ', ', fa: '، ' }, FOR = { en: 'An invitation for', fa: 'دعوت‌نامه برای' };
-  const ta = document.getElementById('names'), list = document.getElementById('list'), empty = document.getElementById('empty'), allW = document.getElementById('all-w');
-  const KEY = 'invitation-links';
-  let lang = 'en';
-
-  /* the names of one line, joined the way the invitation writes them */
-  const phrase = line => {
-    const parts = line.split(/[,،;]+/).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
-    if (parts.length < 2) return parts[0] || '';
-    return parts.slice(0, -1).join(SEP[lang]) + AND[lang] + parts[parts.length - 1];
-  };
-  const link = p => BASE[lang] + '?to=' + encodeURIComponent(p).replace(/%20/g, '+');
-
-  /* the names as they look on the card: as written, with an italic "and" */
-  const setWho = (el, p) => {
-    el.textContent = '';
-    p.split(/\s(and|&)\s/i).forEach((part, i) => {
-      if (i % 2) { const it = document.createElement('i'); it.textContent = part; el.append(' ', it, ' '); }
-      else el.append(part);
+(function () {
+  'use strict';
+  var BLOB = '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', ITER = 200000;
+  var body = document.body, form = document.getElementById('f'), input = document.getElementById('pw'), go = document.getElementById('go'), err = document.getElementById('err');
+  var norm = function (s) { return String(s || '').replace(/\s+/g, '').toLowerCase(); };
+  var bytes = Uint8Array.from(atob(BLOB), function (c) { return c.charCodeAt(0); });
+  var salt = bytes.slice(0, 16), iv = bytes.slice(16, 28), data = bytes.slice(28);
+  function unlock(pw) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) { return crypto.subtle.deriveKey({name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']); })
+      .then(function (key) { return crypto.subtle.decrypt({name: 'AES-GCM', iv: iv}, key, data); })
+      .then(function (plain) { return new TextDecoder().decode(plain); });
+  }
+  function show(html, pw) {
+    try { localStorage.setItem('am-links-pw', pw); } catch (e) {}
+    document.open(); document.write(html); document.close();
+  }
+  function ask() { body.classList.remove('trying'); input.focus(); }
+  var saved = null;
+  try { saved = localStorage.getItem('am-links-pw'); } catch (e) { saved = null; }
+  if (!window.crypto || !crypto.subtle) {
+    ask(); err.innerHTML = '<span>Please open this page in an up to date browser.</span>';
+    go.disabled = true;
+    return;
+  }
+  if (saved) unlock(saved).then(function (html) { show(html, saved); }, ask); else ask();
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var pw = norm(input.value);
+    if (!pw) return;
+    go.disabled = true; err.textContent = '';
+    unlock(pw).then(function (html) { show(html, pw); }, function () {
+      go.disabled = false;
+      err.innerHTML = '<span>This password does not seem right. Please try again.</span>';
+      input.select();
     });
-  };
-
-  const copy = async (text, btn, label) => {
-    let ok = false;
-    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
-    if (!ok) {
-      const t = document.createElement('textarea');
-      t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-      document.body.append(t); t.select();
-      try { ok = document.execCommand('copy'); } catch (e) {}
-      t.remove();
-    }
-    btn.textContent = ok ? 'Copied' : 'Select the link to copy';
-    btn.classList.toggle('done', ok);
-    setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1600);
-  };
-
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ lang, text: ta.value })); } catch (e) {} };
-
-  const render = () => {
-    const rows = ta.value.split('\n').map(phrase).filter(Boolean);
-    list.textContent = '';
-    rows.forEach(p => {
-      const url = link(p);
-      const li = document.createElement('li'); li.className = 'inv'; li.dataset.lang = lang;
-      const f = document.createElement('span'); f.className = 'lab for'; f.textContent = FOR[lang]; f.dir = lang === 'fa' ? 'rtl' : 'ltr';
-      const w = document.createElement('span'); w.className = 'who'; w.dir = 'auto'; setWho(w, p);
-      const u = document.createElement('span'); u.className = 'url'; u.textContent = url;
-      const acts = document.createElement('div'); acts.className = 'acts';
-      const c = document.createElement('button'); c.type = 'button'; c.className = 'btn'; c.textContent = 'Copy link';
-      c.addEventListener('click', () => copy(url, c, 'Copy link'));
-      const o = document.createElement('a'); o.className = 'btn'; o.href = url; o.target = '_blank'; o.rel = 'noopener'; o.textContent = 'Open';
-      const wa = document.createElement('a'); wa.className = 'btn'; wa.href = 'https://wa.me/?text=' + encodeURIComponent(url); wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'Send on WhatsApp';
-      acts.append(c, o, wa);
-      li.append(f, w, u, acts);
-      list.append(li);
-    });
-    empty.hidden = rows.length > 0;
-    allW.hidden = rows.length < 2;
-  };
-
-  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
-    lang = b.dataset.lang;
-    document.querySelectorAll('.langs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    render(); save();
-  }));
-  ta.addEventListener('input', () => { render(); save(); });
-
-  /* every line as names, a tab and the link, ready to paste into a spreadsheet */
-  const all = document.getElementById('all');
-  all.addEventListener('click', () => {
-    const text = ta.value.split('\n').map(phrase).filter(Boolean).map(p => p + '\t' + link(p)).join('\n');
-    copy(text, all, 'Copy all links');
   });
-
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s) { ta.value = s.text || ''; if (s.lang === 'fa') document.querySelector('.langs [data-lang=fa]').click(); }
-  } catch (e) {}
-  render();
-}
+})();
 </script>
 </body>
 </html>
