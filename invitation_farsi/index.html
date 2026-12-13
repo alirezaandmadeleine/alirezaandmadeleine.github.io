@@ -53,7 +53,9 @@ html[lang=fa] .t-m,html[lang=fa] .hero .when,html[lang=fa] .letter .sign,html[la
 html[lang=fa] h2,html[lang=fa] .stay h2{font-family:var(--fa);font-weight:300;font-size:clamp(26px,3vw,34px);line-height:1.6}
 html[lang=fa] .card-label,html[lang=fa] .card-date{font-size:clamp(12px,2.5cqi,14px)}
 html[lang=fa] .card-names{font-size:clamp(15px,4.2cqi,21px);margin:.4em 0 .3em}
-html[lang=fa] .hero h1,html[lang=fa] .hero h1 .ln:not(.amp) *{letter-spacing:.005em!important;text-transform:uppercase!important}
+/* the names in the header in Persian letters: Vazirmatn light, with room for the letters that reach below the line */
+html[lang=fa] .hero h1{font-family:var(--fa);font-weight:300;font-size:calc(var(--xl) * .8);line-height:1.32;letter-spacing:0!important}
+html[lang=fa] .hero h1 .ln{padding:.02em .04em .16em}
 html[lang=fa] .hero h1 .amp i{font-family:var(--fa);font-style:normal;font-size:1.15em;line-height:1.2;padding:0 0 .42em}
 html[lang=fa] .days .d .n{font-family:var(--fa);font-size:clamp(30px,3.4vw,44px);line-height:1.3}
 html[lang=fa] .cd .n{font-family:var(--fa);font-weight:300}
@@ -160,7 +162,7 @@ html[lang=fa] bdi{white-space:nowrap}
 </style>
 <section class="hero" id="top" aria-label="دعوت‌نامه">
   <p class="lab with">همراه با خانواده‌هایشان</p>
-  <h1 dir="ltr"><span class="ln"><span>Alireza</span></span> <span class="ln amp"><span><i>و</i></span></span> <span class="ln"><span>Madeleine</span></span></h1>
+  <h1><span class="ln"><span>علیرضا</span></span> <span class="ln amp"><span><i>و</i></span></span> <span class="ln"><span>مادلن</span></span></h1>
   <p class="lab say">صمیمانه شما را به عروسی خود دعوت می‌کنند</p>
   <p class="t-m when">پنجشنبه ۶ خرداد ۱۴۰۶، ساعت ۱۵</p>
   <p class="lab where">دومِن الهتوبا، کوربا، تونس</p>
@@ -224,14 +226,14 @@ html[lang=fa] bdi{white-space:nowrap}
 @media(max-width:480px){.days li{grid-template-columns:3.6em minmax(0,1fr)}}
 </style>
 <section class="week" id="week">
-  <div class="hd"><h2>هفته</h2><p class="lab muted">دوشنبه ۳ تا یکشنبه ۹ خرداد<br><bdi>One Resort Premium</bdi>، حمامات</p></div>
+  <div class="hd"><h2>هفته</h2><p class="lab muted">دوشنبه ۳ تا یکشنبه ۹ خرداد<br>وان ریزورت پریمیوم، حمامات</p></div>
   <ol class="days">
     <li><span class="d"><span class="lab w">دوشنبه</span><span class="n">۳</span></span><span><span class="t-m th">روز ورود</span><span class="ds">پروازهای ظهر و آخر شب در تونس فرود می‌آیند، با شاتل گروهی به هتل می‌رویم و شب در بار نوشیدنی می‌نوشیم.</span></span></li>
     <li><span class="d"><span class="lab w">سه‌شنبه</span><span class="n">۴</span></span><span><span class="t-m th">بازی آشنایی و حمامات</span><span class="ds">صبح بازی آشنایی، سپس مدینه حمامات و قلعه‌اش.</span></span></li>
     <li><span class="d"><span class="lab w">چهارشنبه</span><span class="n">۵</span></span><span><span class="t-m th">پادل و نابل</span><span class="ds">صبح مسابقه پادل، سپس بعدازظهری در نابل، شهر سفالگران.</span></span></li>
     <li class="wed"><span class="d"><span class="lab w">پنجشنبه</span><span class="n">۶</span></span><span><span class="t-m th">جشن عروسی</span><span class="ds">شاتل گروهی ساعت ۱۴ از هتل حرکت می‌کند، مراسم عقد ساعت ۱۵:۳۰ آغاز می‌شود و تا پاسی از شب در دومِن الهتوبا می‌رقصیم.</span></span></li>
     <li><span class="d"><span class="lab w">جمعه</span><span class="n">۷</span></span><span><span class="t-m th">روز استخر</span><span class="ds">کوکتل، اولین آب‌تنی و بعدازظهر مهمانی کنار استخر.</span></span></li>
-    <li><span class="d"><span class="lab w">شنبه</span><span class="n">۸</span></span><span><span class="t-m th">گردش در تونس</span><span class="ds">مدینه تونس، ناهار در <bdi>Dar Ben Gacem Kahia</bdi>، کارتاژ و سیدی بوسعید.</span></span></li>
+    <li><span class="d"><span class="lab w">شنبه</span><span class="n">۸</span></span><span><span class="t-m th">گردش در تونس</span><span class="ds">مدینه تونس، ناهار در دار بن قاسم کاهیه، کارتاژ و سیدی بوسعید.</span></span></li>
     <li><span class="d"><span class="lab w">یکشنبه</span><span class="n">۹</span></span><span><span class="t-m th">بازگشت</span><span class="ds">شاتل گروهی به فرودگاه تونس کارتاژ.</span></span></li>
   </ol>
   <p class="note">در هر بخشی از این هفته که دوست دارید همراه ما باشید. برای گشت‌ها می‌توانید در فرم پاسخ ثبت‌نام کنید.</p>
@@ -269,7 +271,7 @@ html[lang=fa] bdi{white-space:nowrap}
       <h2>قلعه</h2>
       <p>ما در دومِن الهتوبا، نزدیک تالاب کوربا در شبه‌جزیره کاپ بن، بله می‌گوییم. داستان این ملک به نزدیک پنجاه سال می‌رسد، از کارگاهی کوچک برای زنان منطقه تا سازنده‌ای سرشناس از یراق‌های نفیس، و سرانجام اقامتگاهی فرهنگی.</p>
       <ol class="prog">
-        <li><span class="tm">۱۴:۰۰</span><span class="ev">حرکت شاتل گروهی از هتل <bdi>One Resort Premium</bdi></span></li>
+        <li><span class="tm">۱۴:۰۰</span><span class="ev">حرکت شاتل گروهی از هتل وان ریزورت پریمیوم</span></li>
         <li><span class="tm">۱۵:۰۰</span><span class="ev">خوشامدگویی در دومِن الهتوبا</span></li>
         <li class="key"><span class="tm">۱۵:۳۰</span><span class="ev">مراسم عقد</span></li>
         <li><span class="tm">۱۷:۰۰</span><span class="ev">پذیرایی با کوکتل، نوشیدن به سلامتی عروس و داماد، غرفه عکس و دفتر یادبود</span></li>
@@ -322,12 +324,12 @@ html[lang=fa] bdi{white-space:nowrap}
 <section class="stay" id="stay">
   <figure class="h1"><img src="img/room.jpg" width="760" height="760" alt="اتاقی در هتل با تخت و منظره دریا از پنجره‌ای قوسی" loading="lazy" decoding="async"></figure>
   <div class="txt">
-    <p class="lab"><bdi>One Resort Premium</bdi>، حمامات</p>
+    <p class="lab">وان ریزورت پریمیوم، حمامات</p>
     <h2>اقامت</h2>
-    <p>هفته را در هتل <bdi>One Resort Premium</bdi>، درست کنار دریا در حمامات، می‌گذرانیم. اتاق، همه وعده‌های غذا، میان‌وعده‌ها و نوشیدنی‌ها در قیمت هست و شاتل عروسی از همان‌جا حرکت می‌کند.</p>
+    <p>هفته را در هتل وان ریزورت پریمیوم، درست کنار دریا در حمامات، می‌گذرانیم. اتاق، همه وعده‌های غذا، میان‌وعده‌ها و نوشیدنی‌ها در قیمت هست و شاتل عروسی از همان‌جا حرکت می‌کند.</p>
     <p>فقط برای جشن عروسی می‌آیید؟ اگر ۵ خرداد (۲۶ مه) برسید و ۷ خرداد (۲۸ مه) بروید، می‌توانید به‌رایگان در دومِن الهتوبا بمانید، تا جایی که جا باشد.</p>
   </div>
-  <figure class="h2"><img src="img/hotel.jpg" width="900" height="900" alt="هتل One Resort Premium از بالا، با استخرها، نخل‌ها و دریا" loading="lazy" decoding="async"></figure>
+  <figure class="h2"><img src="img/hotel.jpg" width="900" height="900" alt="هتل وان ریزورت پریمیوم از بالا، با استخرها، نخل‌ها و دریا" loading="lazy" decoding="async"></figure>
 </section>
 
 <style>
