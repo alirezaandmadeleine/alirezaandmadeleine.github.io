@@ -362,7 +362,9 @@ footer p:last-child{font-size:16px;max-width:30em;margin:0 auto}
   env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 
   /* the guests' names from their own link, ?to=Anna and Tom: on the card in the envelope and at the top of the letter */
-  const who = (new URLSearchParams(location.search).get('to') || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+  let who = (new URLSearchParams(location.search).get('to') || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+  /* on the Persian invitation, names typed in Latin letters are written in Persian letters */
+  if (window.toPersianNames) who = window.toPersianNames(who);
   if (who) {
     document.querySelectorAll('.who').forEach(el => {
       who.split(/\s(and|&)\s/i).forEach((part, i) => {
