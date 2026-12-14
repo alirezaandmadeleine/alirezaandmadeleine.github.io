@@ -75,7 +75,7 @@
     henry: 'هنری', liam: 'لیام', noah: 'نوآ', elias: 'الیاس', ben: 'بن', finn: 'فین', luca: 'لوکا', luka: 'لوکا', hendrik: 'هندریک',
     henrik: 'هنریک', jakob: 'یاکوب', jacob: 'یاکوب', joep: 'یوپ', pursey: 'پرسی', flore: 'فلوره', lonneke: 'لونه‌که', janneke: 'یانه‌که',
     sanne: 'سانه', femke: 'فمکه', bram: 'برام', daan: 'دان', sem: 'سم', lotte: 'لوته', anouk: 'آنوک', floor: 'فلور', tessa: 'تسا',
-    ruben: 'روبن', thijs: 'تایس', joost: 'یوست', pieter: 'پیتر', willem: 'ویلم', madeleine: 'مادلن', inga: 'اینگا', irina: 'ایرینا',
+    ruben: 'روبن', thijs: 'تایس', joost: 'یوست', pieter: 'پیتر', willem: 'ویلم', madeleine: 'مَـدِلـیـن', inga: 'اینگا', irina: 'ایرینا',
     corinna: 'کورینا', eliane: 'الیانه', per: 'پر', peer: 'پیر', karin: 'کارین', barbara: 'باربارا', elisabeth: 'الیزابت',
     elizabeth: 'الیزابت', gabriele: 'گابریله', gabriel: 'گابریل', robert: 'روبرت', richard: 'ریشارد', jonathan: 'یوناتان', marco: 'مارکو',
     mario: 'ماریو', marta: 'مارتا', martha: 'مارتا', victoria: 'ویکتوریا', viktoria: 'ویکتوریا', victor: 'ویکتور', viktor: 'ویکتور',
