@@ -519,6 +519,35 @@ footer p:last-child{font-size:16px;max-width:30em;margin:0 auto}
 </footer>
 
 <script>
+/* visit counting with GoatCounter: no cookies, nothing about the guest kept on their device;
+   opening any page once with ?nocount leaves out the visits of that browser, ?nocount=0 counts them again */
+(function () {
+  if (window.amCount) return;
+  var GC = 'https://alirezaandmadeleine.goatcounter.com/count', off = !!navigator.webdriver, first = true;
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('nocount')) { if (q.get('nocount') === '0') localStorage.removeItem('am-nocount'); else localStorage.setItem('am-nocount', '1'); }
+    if (localStorage.getItem('am-nocount') === '1') off = true;
+  } catch (e) {}
+  window.amCount = function (path, title, event) {
+    if (off) return;
+    try {
+      var p = new URLSearchParams({p: path, t: title || ''});
+      if (event) p.set('e', 'true');
+      else {
+        p.set('s', [screen.width, screen.height, window.devicePixelRatio || 1].join(','));
+        if (first && document.referrer && document.referrer.indexOf(location.origin) !== 0) p.set('r', document.referrer);
+        first = false;
+      }
+      p.set('rnd', Math.random().toString(36).slice(2));
+      var url = GC + '?' + p.toString();
+      if (window.fetch) fetch(url, {mode: 'no-cors', keepalive: true, credentials: 'omit'}).catch(function () {});
+      else (new Image()).src = url;
+    } catch (e) {}
+  };
+})();
+</script>
+<script>
 {
   const intro = document.getElementById('intro');
   const env = document.getElementById('env');
@@ -559,6 +588,17 @@ footer p:last-child{font-size:16px;max-width:30em;margin:0 auto}
     document.querySelectorAll('[data-nowho]').forEach(el => { el.hidden = true; });
     if (who.length > 26) document.querySelector('.card-names.who').classList.add('long');
   }
+
+  /* visits: each personal link is counted with the names it carries, and the reply button; the Persian
+     invitation passes the names on to the Persian reply page, so its visit is counted with them too */
+  const raw = (new URLSearchParams(location.search).get('to') || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+  const persian = document.documentElement.lang === 'fa', page = persian ? 'Persian invitation' : 'Invitation';
+  if (window.amCount) window.amCount(location.pathname.replace(/index\.html$/, '') + raw, page);
+  document.querySelectorAll('a.btn').forEach(a => {
+    if (!/forms\.gle|reply_farsi/.test(a.href)) return;
+    if (raw && /reply_farsi/.test(a.href)) a.href = '/reply_farsi/?to=' + encodeURIComponent(raw);
+    a.addEventListener('click', () => { if (window.amCount) window.amCount('Reply button, ' + (persian ? 'Persian invitation' : 'invitation') + (raw ? ', ' + raw : ''), page, true); });
+  });
 
   /* Tunisia keeps UTC+1 all year: 27 May 2027, 15:00 there is 14:00 UTC */
   const target = Date.UTC(2027, 4, 27, 14, 0, 0);
