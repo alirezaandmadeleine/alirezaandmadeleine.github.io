@@ -78,6 +78,7 @@
     habibi: 'حبیبی', alizadeh: 'علیزاده', hosseinzadeh: 'حسین‌زاده', mirzaei: 'میرزایی', mirzaee: 'میرزایی', zamani: 'زمانی', salehi: 'صالحی',
     ghorbani: 'قربانی', heidari: 'حیدری', heydari: 'حیدری', soltani: 'سلطانی', azizi: 'عزیزی', kamali: 'کمالی', jalali: 'جلالی',
     farahani: 'فراهانی', rahmani: 'رحمانی', taheri: 'طاهری', moghaddam: 'مقدم', moghadam: 'مقدم', safari: 'صفری', zarei: 'زارعی',
+    ganji: 'گنجی',
     kiani: 'کیانی', nouri: 'نوری', noori: 'نوری', khosravi: 'خسروی', bakhtiari: 'بختیاری', ghaffari: 'غفاری', mehrabi: 'مهرابی', mahmoudi: 'محمودی', hosseinpour: 'حسین‌پور', ansari: 'انصاری', shahidi: 'شهیدی', tavakoli: 'توکلی', golestani: 'گلستانی', naderi: 'نادری', bahrami: 'بهرامی', farahmand: 'فرهمند', ghaderi: 'قادری', mirzaie: 'میرزایی', zand: 'زند', sharifi: 'شریفی', yazdani: 'یزدانی', esmaeili: 'اسماعیلی', fazeli: 'فاضلی', nikzad: 'نیک‌زاد', pourmand: 'پورمند', vaziri: 'وزیری', mohammadzadeh: 'محمدزاده', sadri: 'صدری', samadi: 'صمدی',
     /* German, Dutch and English names */
     anna: 'آنا', anne: 'آنه', tom: 'تام', thomas: 'توماس', markus: 'مارکوس', marcus: 'مارکوس', mark: 'مارک', marc: 'مارک',
@@ -158,11 +159,48 @@
     }).join(' ');
   }
 
+  /* titles before a name: Mr and Mrs Ganji becomes خانم و آقای گنجی, the lady first as Persian invitations write it */
+  var TITLE = {mr: 'آقای', mister: 'آقای', herr: 'آقای', mrs: 'خانم', ms: 'خانم', miss: 'خانم', frau: 'خانم',
+    dr: 'دکتر', doctor: 'دکتر', prof: 'پروفسور', professor: 'پروفسور'};
+  function titleOf(w) {
+    var k = w.toLowerCase().replace(/[^a-z]/g, '');
+    return Object.prototype.hasOwnProperty.call(TITLE, k) ? TITLE[k] : '';
+  }
+
+  /* one name with its titles; "the Ganji family" and "Ganji family" become خانواده گنجی */
+  function person(s) {
+    var w = s.trim().split(/\s+/).filter(Boolean), titles = [];
+    while (w.length && titleOf(w[0])) titles.push(titleOf(w.shift()));
+    if (w.length > 1 && /^famil(y|ie)$/i.test(w[w.length - 1])) {
+      w.pop();
+      if (w.length && /^the$/i.test(w[0])) w.shift();
+      w.unshift('family');
+    }
+    return {titles: titles, rest: w.join(' ')};
+  }
+
+  function phrase(titles, rest) {
+    var n = rest ? name(rest) : '';
+    if (titles.length === 2 && titles.indexOf('آقای') >= 0 && titles.indexOf('خانم') >= 0) titles = ['خانم', 'آقای'];
+    return (titles.join(' و ') + (titles.length && n ? ' ' : '') + n).trim();
+  }
+
   /* the whole line: names separated by commas, "and", "und" or "&" are joined the Persian way */
   function toPersianNames(text) {
     text = String(text || '').replace(/\s+/g, ' ').trim();
     if (!/[A-Za-zÀ-ɏ]/.test(text)) return text;
-    var parts = text.split(/\s*(?:,|،|;|&|\s(?:and|und|en|et|و)\s)\s*/i).map(name).filter(Boolean);
+    var raw = text.split(/\s*(?:,|،|;|&|\s(?:and|und|en|et|و)\s)\s*/i).filter(Boolean), parts = [];
+    for (var i = 0; i < raw.length; i++) {
+      var p = person(raw[i]), titles = p.titles;
+      /* a title on its own belongs to the next name: "Mr" and "Mrs Ganji" */
+      while (!p.rest && titles.length && i + 1 < raw.length) {
+        var q = person(raw[i + 1]);
+        if (!q.titles.length) break;
+        titles = titles.concat(q.titles); p = q; i++;
+      }
+      var one = phrase(titles, p.rest);
+      if (one) parts.push(one);
+    }
     if (parts.length < 2) return parts[0] || '';
     return parts.slice(0, -1).join('، ') + ' و ' + parts[parts.length - 1];
   }
